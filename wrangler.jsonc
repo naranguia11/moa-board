@@ -1,0 +1,14 @@
+// Cloudflare Workers 설정
+// 이 Worker는 프로그램 없이 public/ 폴더의 파일만 그대로 보여 준다.
+// 저장소의 다른 파일(README, supabase/, 이 설정 파일 등)은 인터넷에 공개되지 않는다.
+{
+  "name": "moa-board",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  },
+  // 기본 주소: https://moa-board.<계정 서브도메인>.workers.dev
+  "workers_dev": true,
+  // 버전마다 따로 생기는 미리보기 주소는 쓰지 않는다
+  "preview_urls": false
+}

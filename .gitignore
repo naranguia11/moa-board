@@ -1,0 +1,19 @@
+# GitHub에 올리지 않을 파일
+
+# 배포 체크리스트 (내 진행 기록)
+DEPLOY_CHECKLIST.md
+
+# 백업 폴더
+_backup/
+
+# Claude 앱 설정 (내 컴퓨터용)
+.claude/
+
+# Wrangler가 만드는 임시 파일
+.wrangler/
+node_modules/
+
+# 비밀값 파일은 쓰지 않지만, 혹시 생겨도 올라가지 않게
+.env
+.env.*
+.dev.vars
