@@ -42,6 +42,8 @@ function friendlyError(error) {
   if (/invalid.*email|email.*invalid/i.test(text)) return "이메일 주소를 다시 확인해 주세요.";
   if (/Email not confirmed/i.test(text)) return "가입 확인 메일의 링크를 먼저 눌러 주세요.";
   if (/rate limit|too many/i.test(text)) return "요청이 너무 많습니다. 잠시 뒤에 다시 해 주세요.";
+  if (/should be different/i.test(text)) return "이전과 다른 비밀번호로 정해 주세요.";
+  if (/session missing|session_not_found|expired|invalid.*(token|flow)/i.test(text)) return "재설정 링크가 만료됐거나 이미 쓰였습니다. 비밀번호 찾기를 다시 해 주세요.";
   if (/Failed to fetch|NetworkError|network/i.test(text)) return "인터넷 연결을 확인해 주세요.";
   if (/exceeded the maximum allowed size|Payload too large/i.test(text)) return "사진이 너무 큽니다. 다른 사진을 골라 주세요.";
   return text;
@@ -71,6 +73,20 @@ async function signIn(email, password) {
   email = email.trim().toLowerCase();
   const data = unwrap(await db.auth.signInWithPassword({ email, password }));
   return { id: data.user.id, email: data.user.email };
+}
+
+// 비밀번호 재설정 메일 보내기. 메일의 링크를 누르면 reset.html로 돌아온다
+// (그 주소가 Supabase Redirect URLs에 있어야 한다)
+async function sendPasswordReset(email) {
+  email = email.trim().toLowerCase();
+  const redirectTo = new URL("reset.html", location.href).href;
+  unwrap(await db.auth.resetPasswordForEmail(email, { redirectTo }));
+}
+
+// 재설정 링크로 들어온(또는 로그인한) 사람의 비밀번호 바꾸기
+async function updatePassword(password) {
+  if (password.length < 6) throw new Error("비밀번호를 6자 이상으로 정해 주세요.");
+  unwrap(await db.auth.updateUser({ password }));
 }
 
 async function signOut() {

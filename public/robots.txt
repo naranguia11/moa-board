@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /board
+Disallow: /reset
 
 Sitemap: https://moa-board.naranguia11.workers.dev/sitemap.xml
