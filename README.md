@@ -2,7 +2,7 @@
 
 보드 주인이 보드를 만들고 링크를 나눠 주면, 링크를 받은 사람은 가입 없이 카드(이름·내용·사진·색)를 붙입니다. 붙인 카드는 그 보드를 열어 둔 모든 화면에 새로고침 없이 나타납니다. 카드는 보드 주인만 지울 수 있습니다.
 
-사이트 주소: https://moa-board.naranguia11.workers.dev (`main`에 push하면 Cloudflare Workers Builds가 자동으로 다시 배포합니다)
+사이트 주소: https://moa.naranguia.com (예전 주소 https://moa-board.naranguia11.workers.dev 도 계속 열림. `main`에 push하면 Cloudflare Workers Builds가 자동으로 다시 배포합니다)
 
 ## 구성
 
