@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /board
+
+Sitemap: https://moa-board.naranguia11.workers.dev/sitemap.xml
